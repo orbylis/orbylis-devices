@@ -1,0 +1,7 @@
+# Mice, keyboards and receivers whose extra features oculus-devicesd offers. It gets access of its own beside whatever
+# group a node already has (lighting support also uses some of them), and starts when one appears.
+ACTION=="remove", GOTO="oculus_devices_end"
+SUBSYSTEM!="hidraw", GOTO="oculus_devices_end"
+# Over USB and over Bluetooth
+KERNELS=="0003:046D:*|0005:046D:*", RUN+="/usr/bin/setfacl -m u:oculus-devices:rw $env{DEVNAME}", TAG+="systemd", ENV{SYSTEMD_WANTS}+="oculus-devicesd.service"
+LABEL="oculus_devices_end"

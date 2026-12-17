@@ -1,0 +1,3 @@
+src/lib/Client.vala
+src/lib/Controls.vala
+src/lib/PairingDialog.vala

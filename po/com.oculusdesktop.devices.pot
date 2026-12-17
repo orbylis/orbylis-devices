@@ -1,0 +1,315 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the com.oculusdesktop.devices package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: com.oculusdesktop.devices\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 19:28-0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: src/lib/Client.vala:116
+msgid "Unknown"
+msgstr ""
+
+#: src/lib/Client.vala:120
+msgid "Fully charged"
+msgstr ""
+
+#: src/lib/Client.vala:124
+msgid "Critical"
+msgstr ""
+
+#: src/lib/Client.vala:124
+msgid "Low"
+msgstr ""
+
+#: src/lib/Client.vala:124
+msgid "Good"
+msgstr ""
+
+#: src/lib/Client.vala:125
+msgid "High"
+msgstr ""
+
+#: src/lib/Client.vala:125
+msgid "Full"
+msgstr ""
+
+#: src/lib/Client.vala:126
+#, c-format
+msgid "%s, charging"
+msgstr ""
+
+#: src/lib/Client.vala:129
+#, c-format
+msgid "%d%% charged"
+msgstr ""
+
+#: src/lib/Client.vala:129
+#, c-format
+msgid "%d%% remaining"
+msgstr ""
+
+#: src/lib/Client.vala:393
+msgid "The device service is not running"
+msgstr ""
+
+#: src/lib/Controls.vala:227
+msgid "Sensor Resolution (DPI)"
+msgstr ""
+
+#: src/lib/Controls.vala:229
+msgid "Polling Rate"
+msgstr ""
+
+#: src/lib/Controls.vala:231
+msgid "Scroll Wheel"
+msgstr ""
+
+#: src/lib/Controls.vala:233
+msgid "Speed at which the wheel spins freely"
+msgstr ""
+
+#: src/lib/Controls.vala:235
+msgid "Keyboard Backlight"
+msgstr ""
+
+#: src/lib/Controls.vala:237
+msgid "Brightness"
+msgstr ""
+
+#: src/lib/Controls.vala:239
+msgid "Standard Function Keys"
+msgstr ""
+
+#: src/lib/Controls.vala:241
+msgid "Turn Off Keys"
+msgstr ""
+
+#: src/lib/Controls.vala:243
+msgid "Sleep When Unused"
+msgstr ""
+
+#: src/lib/Controls.vala:245
+msgid "Low Battery Warning (%)"
+msgstr ""
+
+#: src/lib/Controls.vala:254
+msgid ""
+"Click by click, spinning freely, or changing over by how fast you scroll"
+msgstr ""
+
+#: src/lib/Controls.vala:256
+msgid "F1 to F12 work without holding Fn"
+msgstr ""
+
+#: src/lib/Controls.vala:258
+msgid "So they are not hit by mistake, for example in games"
+msgstr ""
+
+#: src/lib/Controls.vala:267
+msgid "Click by click"
+msgstr ""
+
+#: src/lib/Controls.vala:269
+msgid "Automatic"
+msgstr ""
+
+#: src/lib/Controls.vala:271
+msgid "Spin freely"
+msgstr ""
+
+#: src/lib/Controls.vala:273
+msgid "Off"
+msgstr ""
+
+#: src/lib/Controls.vala:275
+msgid "Fixed brightness"
+msgstr ""
+
+#: src/lib/Controls.vala:277
+msgid "Caps Lock"
+msgstr ""
+
+#: src/lib/Controls.vala:279
+msgid "Num Lock"
+msgstr ""
+
+#: src/lib/Controls.vala:281
+msgid "Scroll Lock"
+msgstr ""
+
+#: src/lib/Controls.vala:283
+msgid "Insert"
+msgstr ""
+
+#: src/lib/Controls.vala:285
+msgid "Super key"
+msgstr ""
+
+#: src/lib/Controls.vala:293
+#, c-format
+msgid "%u Hz"
+msgstr ""
+
+#: src/lib/Controls.vala:298
+msgid "Never"
+msgstr ""
+
+#: src/lib/Controls.vala:301
+#, c-format
+msgid "%u second"
+msgid_plural "%u seconds"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/lib/Controls.vala:302
+#, c-format
+msgid "%u minute"
+msgid_plural "%u minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/lib/Controls.vala:432
+msgid "Add Device…"
+msgstr ""
+
+#: src/lib/Controls.vala:432
+msgid "Paired Devices…"
+msgstr ""
+
+#: src/lib/PairingDialog.vala:17
+msgid "Add Device"
+msgstr ""
+
+#: src/lib/PairingDialog.vala:28
+msgid "Close"
+msgstr ""
+
+#: src/lib/PairingDialog.vala:95
+msgid "Plug in a receiver to add devices to it."
+msgstr ""
+
+#: src/lib/PairingDialog.vala:101
+#, c-format
+msgid "Only %s devices can pair with this receiver. It holds up to %u."
+msgstr ""
+
+#: src/lib/PairingDialog.vala:109
+msgid "No devices are paired"
+msgstr ""
+
+#: src/lib/PairingDialog.vala:116
+msgid "Pair a New Device"
+msgstr ""
+
+#: src/lib/PairingDialog.vala:141
+#, c-format
+msgid "That did not work: %s"
+msgstr ""
+
+#: src/lib/PairingDialog.vala:169
+msgid "Remove…"
+msgstr ""
+
+#: src/lib/PairingDialog.vala:176
+msgid "This device will stop working until it is paired again."
+msgstr ""
+
+#: src/lib/PairingDialog.vala:179
+msgid ""
+"This is the only wireless keyboard here. Make sure you have another way to "
+"type."
+msgstr ""
+
+#: src/lib/PairingDialog.vala:180
+msgid ""
+"This is the only wireless mouse here. Make sure you have another way to "
+"point."
+msgstr ""
+
+#: src/lib/PairingDialog.vala:185
+msgid "Keep"
+msgstr ""
+
+#: src/lib/PairingDialog.vala:190
+msgid "Remove"
+msgstr ""
+
+#: src/lib/PairingDialog.vala:219
+#, c-format
+msgid ""
+"Turn on the new device, or press its pairing button. It has to be a %s "
+"device."
+msgstr ""
+
+#: src/lib/PairingDialog.vala:222
+msgid "Choose the device to add:"
+msgstr ""
+
+#: src/lib/PairingDialog.vala:230
+msgid "Pair"
+msgstr ""
+
+#: src/lib/PairingDialog.vala:253
+msgid "Connecting…"
+msgstr ""
+
+#: src/lib/PairingDialog.vala:255
+msgid "On the new keyboard, type this and then press Enter:"
+msgstr ""
+
+#: src/lib/PairingDialog.vala:260
+msgid "On the new mouse, click these buttons in order:"
+msgstr ""
+
+#: src/lib/PairingDialog.vala:263
+msgid "Left"
+msgstr ""
+
+#: src/lib/PairingDialog.vala:263
+msgid "Right"
+msgstr ""
+
+#: src/lib/PairingDialog.vala:264
+msgid "then both together"
+msgstr ""
+
+#: src/lib/PairingDialog.vala:275
+msgid "The device was added."
+msgstr ""
+
+#: src/lib/PairingDialog.vala:278
+msgid "No device answered in time."
+msgstr ""
+
+#: src/lib/PairingDialog.vala:279
+msgid "That device cannot pair with this receiver."
+msgstr ""
+
+#: src/lib/PairingDialog.vala:280
+msgid "This receiver has no free place."
+msgstr ""
+
+#: src/lib/PairingDialog.vala:281
+msgid "Pairing did not work. Try again."
+msgstr ""
+
+#: src/lib/PairingDialog.vala:287
+msgid "Stop"
+msgstr ""
+
+#: src/lib/PairingDialog.vala:287
+msgid "Back"
+msgstr ""

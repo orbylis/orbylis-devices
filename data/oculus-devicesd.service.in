@@ -1,0 +1,33 @@
+[Unit]
+Description=Mouse and keyboard features
+After=systemd-udevd.service
+
+[Service]
+Type=dbus
+BusName=com.oculusdesktop.InputDevices1
+# Started by udev when supported hardware appears (70-oculus-devices.rules)
+ExecStart=@libexecdir@/oculus-devicesd
+User=oculus-devices
+StateDirectory=oculus-devices
+StateDirectoryMode=0700
+Restart=on-failure
+RestartSec=5
+CapabilityBoundingSet=
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+DevicePolicy=closed
+DeviceAllow=char-hidraw rw
+ProtectControlGroups=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectKernelLogs=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+# AF_NETLINK: udev's plug and unplug events
+RestrictAddressFamilies=AF_UNIX AF_NETLINK

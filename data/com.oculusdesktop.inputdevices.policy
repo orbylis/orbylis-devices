@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1.0/policyconfig.dtd">
+<policyconfig>
+  <vendor>Oculus Desktop</vendor>
+  <vendor_url>https://oculusdesktop.com</vendor_url>
+
+  <action id="com.oculusdesktop.inputdevices.configure">
+    <description>Change mouse and keyboard settings</description>
+    <message>Authentication is required to change mouse and keyboard settings</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <!-- The service runs unprivileged; only an action's owner may ask polkit about other users -->
+    <annotate key="org.freedesktop.policykit.owner">unix-user:oculus-devices</annotate>
+  </action>
+
+  <action id="com.oculusdesktop.inputdevices.pair">
+    <description>Add or remove wireless mice and keyboards</description>
+    <message>Authentication is required to add or remove input devices</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.owner">unix-user:oculus-devices</annotate>
+  </action>
+</policyconfig>

@@ -1,0 +1,2 @@
+option('services', type: 'boolean', value: true, description: 'The system service')
+option('library', type: 'boolean', value: true, description: 'The library that Settings and the panel use')
