@@ -10,7 +10,8 @@ public class OculusDevices.PairingDialog : Granite.Dialog {
     private ulong handler = 0;
     /* The receiver that is being paired to, or "" */
     private string active = "";
-    private string shown = "";
+    /* What is on screen, or null when it has to be drawn: with no receivers the description is "" */
+    private string? shown = null;
     private string removing = "";
 
     public PairingDialog (Gtk.Window? parent) {
@@ -77,7 +78,7 @@ public class OculusDevices.PairingDialog : Granite.Dialog {
     }
 
     private void redraw () {
-        shown = "";
+        shown = null;
         refresh ();
     }
 

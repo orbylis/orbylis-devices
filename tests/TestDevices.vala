@@ -332,11 +332,31 @@ private Variant call (DBusConnection bus, string method, Variant? arguments = nu
     return bus.call.end (result);
 }
 
+/* A bus and a settings file of the test's own, both gone afterwards */
+private TestDBus service_bus;
+private string service_state;
+
+private void set_up_service (void* fixture) {
+    service_bus = new TestDBus (TestDBusFlags.NONE);
+    service_bus.up ();
+    service_state = Path.build_filename (Environment.get_tmp_dir (), "test-devices-%d.ini".printf (Posix.getpid ()));
+    FileUtils.unlink (service_state);
+}
+
+private void tear_down_service (void* fixture) {
+    /* GLib also calls this for a case a filtered run leaves out */
+    if (service_bus == null) {
+        return;
+    }
+
+    FileUtils.unlink (service_state);
+    service_bus.down ();
+    service_bus = null;
+}
+
 private void test_service () {
-    var test_bus = new TestDBus (TestDBusFlags.NONE);
-    test_bus.up ();
-    var state = Path.build_filename (Environment.get_tmp_dir (), "test-devices-%d.ini".printf (Posix.getpid ()));
-    FileUtils.unlink (state);
+    unowned TestDBus test_bus = service_bus;
+    var state = service_state;
 
     try {
         var bus = new DBusConnection.for_address_sync (test_bus.get_bus_address (),
@@ -391,9 +411,6 @@ private void test_service () {
     } catch (Error e) {
         Test.fail_printf ("%s", e.message);
     }
-
-    FileUtils.unlink (state);
-    test_bus.down ();
 }
 
 private void test_descriptor () {
@@ -412,6 +429,8 @@ public int main (string[] args) {
     Test.add_func ("/hidpp/unifying", test_unifying);
     Test.add_func ("/hidpp/direct", test_direct);
     Test.add_func ("/hidpp/descriptor", test_descriptor);
-    Test.add_func ("/service", test_service);
+    var suite = new TestSuite ("service");
+    suite.add (new TestCase ("over-the-bus", set_up_service, (fixture) => test_service (), tear_down_service));
+    TestSuite.get_root ().add_suite ((owned) suite);
     return Test.run ();
 }
