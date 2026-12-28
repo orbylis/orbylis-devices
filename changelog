@@ -1,0 +1,10 @@
+* Fri Dec 25 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-3
+- test: cover the client library and pairing window; fix what the tests found
+
+* Fri Dec 25 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-2
+- ci: release from a green main
+- ci: run tests on pushes to main and pull requests
+
+* Wed Dec 16 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-1
+- Initial package
+
