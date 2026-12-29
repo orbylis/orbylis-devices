@@ -1,10 +1,10 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 /* Pairs a mouse or keyboard to a receiver that is plugged in, and takes paired ones off again */
-public class OculusDevices.PairingDialog : Granite.Dialog {
+public class OrbylisDevices.PairingDialog : Granite.Dialog {
     private Gtk.Box content;
     private Gtk.Button action;
     private ulong handler = 0;

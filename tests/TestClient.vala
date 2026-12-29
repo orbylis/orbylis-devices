@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -36,7 +36,7 @@ private FakeUPower upower;
 private Fake.Backend backend;
 private uint service_id;
 private uint name_id;
-private OculusDevices.Client client;
+private OrbylisDevices.Client client;
 
 private delegate bool Done ();
 
@@ -56,14 +56,14 @@ private void set_up (void* fixture) {
     FileUtils.unlink (state);
     var service = new InputDevices.Service (new InputDevices.Store (state), bus, false);
     try {
-        service_id = bus.register_object ("/com/oculusdesktop/InputDevices1", service);
+        service_id = bus.register_object ("/org/orbylis/InputDevices1", service);
     } catch (IOError e) {
         error (e.message);
     }
 
     service.add_backend (backend);
-    name_id = Bus.own_name_on_connection (bus, "com.oculusdesktop.InputDevices1", BusNameOwnerFlags.NONE);
-    client = OculusDevices.Client.get_default ();
+    name_id = Bus.own_name_on_connection (bus, "org.orbylis.InputDevices1", BusNameOwnerFlags.NONE);
+    client = OrbylisDevices.Client.get_default ();
     wait_for (() => client.devices.length == 2 && client.receivers.length == 1);
 }
 
@@ -120,7 +120,7 @@ private void test_devices () {
     assert_cmpstr (receiver.state, CompareOperator.EQ, "idle");
 }
 
-private OculusDevices.Device described (string battery) {
+private OrbylisDevices.Device described (string battery) {
     var properties = new HashTable<string, Variant> (str_hash, str_equal);
     if (battery != "") {
         try {
@@ -130,7 +130,7 @@ private OculusDevices.Device described (string battery) {
         }
     }
 
-    return new OculusDevices.Device (properties);
+    return new OrbylisDevices.Device (properties);
 }
 
 private void test_battery_words () {
@@ -215,8 +215,8 @@ private void click (Gtk.Widget root, string label) {
     button (root, label).clicked ();
 }
 
-private OculusDevices.PairingDialog open_dialog () {
-    var dialog = new OculusDevices.PairingDialog (null);
+private OrbylisDevices.PairingDialog open_dialog () {
+    var dialog = new OrbylisDevices.PairingDialog (null);
     dialog.present ();
     return dialog;
 }
@@ -294,7 +294,7 @@ private void test_removing () {
     assert_true (says (dialog, "This is the only wireless keyboard here."));
     /* The receiver refuses a place nothing is in */
     backend.receiver.paired[0].slot = 9;
-    Test.expect_message ("oculus-devices", LogLevelFlags.LEVEL_WARNING, "*Nothing is paired there*");
+    Test.expect_message ("orbylis-devices", LogLevelFlags.LEVEL_WARNING, "*Nothing is paired there*");
     click (dialog, "Remove");
     wait_for (() => says (dialog, "That did not work"));
     Test.assert_expected_messages ();
@@ -304,7 +304,7 @@ private void test_removing () {
  * is one per program */
 private void test_no_service () {
     if (Test.subprocess ()) {
-        var lone = OculusDevices.Client.get_default ();
+        var lone = OrbylisDevices.Client.get_default ();
         Error? failure = null;
         lone.start_pairing.begin ("fake-receiver", (obj, result) => {
             try {

@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -11,12 +11,12 @@ namespace InputDevices.Server {
         Service? service = null;
         int status = 0;
 
-        Bus.own_name (testing ? BusType.SESSION : BusType.SYSTEM, "com.oculusdesktop.InputDevices1",
+        Bus.own_name (testing ? BusType.SESSION : BusType.SYSTEM, "org.orbylis.InputDevices1",
                       BusNameOwnerFlags.NONE,
             (connection) => {
                 service = new Service (store, connection, !testing);
                 try {
-                    connection.register_object ("/com/oculusdesktop/InputDevices1", service);
+                    connection.register_object ("/org/orbylis/InputDevices1", service);
                 } catch (IOError e) {
                     critical ("Registering: %s", e.message);
                     status = 1;
@@ -36,7 +36,7 @@ namespace InputDevices.Server {
             },
             null,
             () => {
-                critical ("Could not get the name com.oculusdesktop.InputDevices1");
+                critical ("Could not get the name org.orbylis.InputDevices1");
                 status = 1;
                 loop.quit ();
             });

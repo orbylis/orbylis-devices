@@ -18,5 +18,5 @@ daemon_deps = common_deps + [
     meson.get_compiler('vala').find_library('posix'),
 ]
 
-executable('oculus-devicesd', daemon_core_sources, hidpp_sources, files('Main.vala'),
+executable('orbylis-devicesd', daemon_core_sources, hidpp_sources, files('Main.vala'),
            dependencies: daemon_deps, install: true, install_dir: libexecdir)

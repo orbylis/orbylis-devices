@@ -1,6 +1,6 @@
 config = configuration_data()
 config.set_quoted('LOCALEDIR', prefix / get_option('localedir'))
-config.set_quoted('GETTEXT_PACKAGE', 'com.oculusdesktop.devices')
+config.set_quoted('GETTEXT_PACKAGE', 'org.orbylis.devices')
 config_vala = configure_file(input: 'Config.vala.in', output: 'Config.vala', configuration: config)
 
 lib_deps = common_deps + [
@@ -11,25 +11,25 @@ lib_deps = common_deps + [
 ]
 
 devices_lib = shared_library(
-    'oculusdevices',
+    'orbylisdevices',
     files('Client.vala', 'Controls.vala', 'PairingDialog.vala'),
     config_vala,
     dependencies: lib_deps,
-    c_args: ['-DGETTEXT_PACKAGE="com.oculusdesktop.devices"'],
+    c_args: ['-DGETTEXT_PACKAGE="org.orbylis.devices"'],
     version: '1.0.0',
     soversion: '1',
-    vala_header: 'oculusdevices.h',
-    vala_vapi: 'oculusdevices-1.vapi',
+    vala_header: 'orbylisdevices.h',
+    vala_vapi: 'orbylisdevices-1.vapi',
     install: true,
     install_dir: [true, get_option('includedir'), get_option('datadir') / 'vala' / 'vapi']
 )
 
-install_data('oculusdevices-1.deps', install_dir: datadir / 'vala' / 'vapi')
+install_data('orbylisdevices-1.deps', install_dir: datadir / 'vala' / 'vapi')
 
 import('pkgconfig').generate(
     devices_lib,
-    name: 'oculusdevices-1',
-    filebase: 'oculusdevices-1',
+    name: 'orbylisdevices-1',
+    filebase: 'orbylisdevices-1',
     description: 'Mouse and keyboard features for Settings and the panel',
     requires: ['glib-2.0', 'gio-2.0', 'gtk4', 'granite-7']
 )

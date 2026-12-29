@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -322,8 +322,8 @@ private class DirectFake : InputDevices.Hidpp.Transport {
 private Variant call (DBusConnection bus, string method, Variant? arguments = null) throws Error {
     var loop = new MainLoop ();
     AsyncResult? result = null;
-    bus.call.begin ("com.oculusdesktop.InputDevices1.Test", "/com/oculusdesktop/InputDevices1",
-                    "com.oculusdesktop.InputDevices1", method, arguments, null, DBusCallFlags.NONE, 3000, null,
+    bus.call.begin ("org.orbylis.InputDevices1.Test", "/org/orbylis/InputDevices1",
+                    "org.orbylis.InputDevices1", method, arguments, null, DBusCallFlags.NONE, 3000, null,
                     (obj, async_result) => {
         result = async_result;
         loop.quit ();
@@ -363,9 +363,9 @@ private void test_service () {
             DBusConnectionFlags.AUTHENTICATION_CLIENT | DBusConnectionFlags.MESSAGE_BUS_CONNECTION);
         var backend = new Fake.Backend ();
         var service = new InputDevices.Service (new InputDevices.Store (state), bus, false);
-        bus.register_object ("/com/oculusdesktop/InputDevices1", service);
+        bus.register_object ("/org/orbylis/InputDevices1", service);
         bus.call_sync ("org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus", "RequestName",
-                       new Variant ("(su)", "com.oculusdesktop.InputDevices1.Test", 0), null, DBusCallFlags.NONE, -1);
+                       new Variant ("(su)", "org.orbylis.InputDevices1.Test", 0), null, DBusCallFlags.NONE, -1);
         service.add_backend (backend);
         pump ();
 

@@ -1,1 +1,1 @@
-i18n.gettext('com.oculusdesktop.devices', preset: 'glib')
+i18n.gettext('org.orbylis.devices', preset: 'glib')

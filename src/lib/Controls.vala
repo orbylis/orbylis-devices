@@ -1,11 +1,11 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 /* One setting of one device. It follows what the service says and sends what the person chooses; nothing is sent
  * while it is only being updated. */
-private class OculusDevices.Control : Gtk.Box {
+private class OrbylisDevices.Control : Gtk.Box {
     private string device_id;
     private string capability;
     private bool updating = false;
@@ -308,7 +308,7 @@ private class OculusDevices.Control : Gtk.Box {
 
 /* The settings of every connected device that has any of the given ones, device by device. Hidden when there are
  * none. */
-public class OculusDevices.SettingsBox : Gtk.Box {
+public class OrbylisDevices.SettingsBox : Gtk.Box {
     private string[] kinds;
     private string[] capabilities;
     private string only_device = "";

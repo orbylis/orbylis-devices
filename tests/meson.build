@@ -4,14 +4,14 @@ test_devices = executable('test-devices', [daemon_core_sources, hidpp_sources,
 test('devices', test_devices, timeout: 60)
 
 # The service with pretend hardware, to try the user interface against
-executable('oculus-devicesd-fake', [daemon_core_sources, files('FakeBackend.vala', 'FakeMain.vala')],
+executable('orbylis-devicesd-fake', [daemon_core_sources, files('FakeBackend.vala', 'FakeMain.vala')],
            dependencies: daemon_deps)
 
 # The library for Settings and the panel, against the service with pretend hardware
 if get_option('library')
     test_config = configuration_data()
     test_config.set_quoted('LOCALEDIR', get_option('prefix') / get_option('localedir'))
-    test_config.set_quoted('GETTEXT_PACKAGE', 'com.oculusdesktop.devices')
+    test_config.set_quoted('GETTEXT_PACKAGE', 'org.orbylis.devices')
 
     test('client', executable('test-client', daemon_core_sources, hidpp_sources,
         files('FakeBackend.vala', 'TestClient.vala'),
@@ -23,7 +23,7 @@ if get_option('library')
             dependency('granite-7', version: '>=7.7.0'),
             meson.get_compiler('c').find_library('m', required: false),
         ],
-        c_args: ['-DGETTEXT_PACKAGE="com.oculusdesktop.devices"'],
+        c_args: ['-DGETTEXT_PACKAGE="org.orbylis.devices"'],
         build_by_default: false
     ), timeout: 60)
 endif

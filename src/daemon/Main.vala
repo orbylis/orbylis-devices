@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -18,7 +18,7 @@ namespace InputDevices {
     };
 
     public int main (string[] args) {
-        var context = new OptionContext ("- Oculus Desktop input devices service");
+        var context = new OptionContext ("- Orbylis Desktop input devices service");
         context.add_main_entries (OPTIONS, null);
         try {
             context.parse (ref args);
@@ -41,7 +41,7 @@ namespace InputDevices {
             }
         });
 
-        return Server.run (backends, state_path ?? "/var/lib/oculus-devices/settings.ini", testing);
+        return Server.run (backends, state_path ?? "/var/lib/orbylis-devices/settings.ini", testing);
     }
 
     private int probe () {

@@ -4,11 +4,11 @@ After=systemd-udevd.service
 
 [Service]
 Type=dbus
-BusName=com.oculusdesktop.InputDevices1
-# Started by udev when supported hardware appears (70-oculus-devices.rules)
-ExecStart=@libexecdir@/oculus-devicesd
-User=oculus-devices
-StateDirectory=oculus-devices
+BusName=org.orbylis.InputDevices1
+# Started by udev when supported hardware appears (70-orbylis-devices.rules)
+ExecStart=@libexecdir@/orbylis-devicesd
+User=orbylis-devices
+StateDirectory=orbylis-devices
 StateDirectoryMode=0700
 Restart=on-failure
 RestartSec=5

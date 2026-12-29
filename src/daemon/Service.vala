@@ -1,14 +1,14 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-/* com.oculusdesktop.InputDevices1. Apps and plugs update separately from the service, so members are only ever added.
+/* org.orbylis.InputDevices1. Apps and plugs update separately from the service, so members are only ever added.
  * Reading is open to all; changing anything is for whoever is at the computer (polkit). */
-[DBus (name = "com.oculusdesktop.InputDevices1")]
+[DBus (name = "org.orbylis.InputDevices1")]
 public class InputDevices.Service : Object {
-    private const string CONFIGURE = "com.oculusdesktop.inputdevices.configure";
-    private const string PAIR = "com.oculusdesktop.inputdevices.pair";
+    private const string CONFIGURE = "org.orbylis.inputdevices.configure";
+    private const string PAIR = "org.orbylis.inputdevices.pair";
 
     /* Devices, receivers or their settings are different: read them again */
     public signal void changed ();

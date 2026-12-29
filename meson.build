@@ -1,5 +1,5 @@
 project(
-    'oculus-devices',
+    'orbylis-devices',
     'vala', 'c',
     version: '27.0',
     meson_version: '>= 0.61'
@@ -12,7 +12,7 @@ libexecdir = prefix / get_option('libexecdir')
 datadir = prefix / get_option('datadir')
 
 add_project_arguments(
-    '-DG_LOG_DOMAIN="oculus-devices"',
+    '-DG_LOG_DOMAIN="orbylis-devices"',
     language: 'c'
 )
 

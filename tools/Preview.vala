@@ -1,12 +1,12 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 /* The library's widgets in a window of their own, to look at them without Settings. Not installed. */
 public class Preview : Gtk.Application {
     public Preview () {
-        Object (application_id: "com.oculusdesktop.DevicesPreview", flags: ApplicationFlags.NON_UNIQUE);
+        Object (application_id: "org.orbylis.DevicesPreview", flags: ApplicationFlags.NON_UNIQUE);
     }
 
     protected override void activate () {
@@ -21,9 +21,9 @@ public class Preview : Gtk.Application {
             default_height = 720
         };
 
-        var client = OculusDevices.Client.get_default ();
+        var client = OrbylisDevices.Client.get_default ();
         if (page == "keyboard") {
-            box.append (new OculusDevices.SettingsBox.keyboard ());
+            box.append (new OrbylisDevices.SettingsBox.keyboard ());
         } else if (page == "power") {
             client.changed.connect (() => {
                 if (box.get_first_child () != null) {
@@ -34,17 +34,17 @@ public class Preview : Gtk.Application {
                     box.append (new Gtk.Label ("%s: %s".printf (device.name, device.battery_description ())) {
                         xalign = 0
                     });
-                    box.append (new OculusDevices.SettingsBox.power (device.id));
+                    box.append (new OrbylisDevices.SettingsBox.power (device.id));
                 }
             });
         } else {
-            box.append (new OculusDevices.SettingsBox.mouse ());
+            box.append (new OrbylisDevices.SettingsBox.mouse ());
         }
 
         window.present ();
         if (page == "pairing") {
             Timeout.add (800, () => {
-                new OculusDevices.PairingDialog (window).present ();
+                new OrbylisDevices.PairingDialog (window).present ();
                 return Source.REMOVE;
             });
         }

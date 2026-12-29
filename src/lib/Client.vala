@@ -1,10 +1,10 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-[DBus (name = "com.oculusdesktop.InputDevices1")]
-private interface OculusDevices.Service : Object {
+[DBus (name = "org.orbylis.InputDevices1")]
+private interface OrbylisDevices.Service : Object {
     public signal void changed ();
     public abstract async HashTable<string, Variant>[] get_devices () throws Error;
     public abstract async HashTable<string, Variant>[] get_receivers () throws Error;
@@ -17,7 +17,7 @@ private interface OculusDevices.Service : Object {
 }
 
 /* A mouse or keyboard as the service describes it */
-public class OculusDevices.Device : Object {
+public class OrbylisDevices.Device : Object {
     private VariantDict info;
 
     internal Device (HashTable<string, Variant> properties) {
@@ -130,20 +130,20 @@ public class OculusDevices.Device : Object {
     }
 }
 
-public class OculusDevices.PairedDevice : Object {
+public class OrbylisDevices.PairedDevice : Object {
     public uint slot { get; internal set; }
     public string name { get; internal set; default = ""; }
     public string kind { get; internal set; default = "other"; }
     public bool online { get; internal set; }
 }
 
-public class OculusDevices.FoundDevice : Object {
+public class OrbylisDevices.FoundDevice : Object {
     public string id { get; internal set; default = ""; }
     public string name { get; internal set; default = ""; }
     public string kind { get; internal set; default = "other"; }
 }
 
-public class OculusDevices.Receiver : Object {
+public class OrbylisDevices.Receiver : Object {
     public string id { get; internal set; default = ""; }
     public string name { get; internal set; default = ""; }
     public string family { get; internal set; default = ""; }
@@ -212,8 +212,8 @@ public class OculusDevices.Receiver : Object {
 
 /* What Settings and the panel know about mice and keyboards. Never starts the service: it runs when there is hardware
  * for it, and without it there is simply nothing to show. */
-public class OculusDevices.Client : Object {
-    private const string NAME = "com.oculusdesktop.InputDevices1";
+public class OrbylisDevices.Client : Object {
+    private const string NAME = "org.orbylis.InputDevices1";
     private static Client? instance = null;
 
     /* Devices, receivers or batteries are different */
@@ -269,7 +269,7 @@ public class OculusDevices.Client : Object {
 
     private async void appeared () {
         try {
-            service = yield system.get_proxy<Service> (NAME, "/com/oculusdesktop/InputDevices1",
+            service = yield system.get_proxy<Service> (NAME, "/org/orbylis/InputDevices1",
                                                        DBusProxyFlags.DO_NOT_AUTO_START
                                                        | DBusProxyFlags.DO_NOT_LOAD_PROPERTIES);
             service.changed.connect (() => read.begin ());

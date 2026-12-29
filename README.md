@@ -1,11 +1,11 @@
-# oculus-devices
+# orbylis-devices
 
-What mice and keyboards can do beyond the ordinary, for Oculus Desktop.
+What mice and keyboards can do beyond the ordinary, for Orbylis Desktop.
 
-- `oculus-devicesd`: a system service, `com.oculusdesktop.InputDevices1`. It lists devices and receivers, each with the
+- `orbylis-devicesd`: a system service, `org.orbylis.InputDevices1`. It lists devices and receivers, each with the
   capabilities it has, changes them, pairs new devices to a receiver, and remembers what was chosen so it can be given
   to a device again after it sleeps or reconnects. A device nobody has changed is never written to.
-- `liboculusdevices`: the client of the service, and the controls and pairing dialog used by the Mouse, Keyboard and
+- `liborbylisdevices`: the client of the service, and the controls and pairing dialog used by the Mouse, Keyboard and
   Power settings and the power indicator. Nothing here ever starts the service; udev does, when hardware appears.
 
 ## Backends
@@ -35,5 +35,5 @@ Capabilities: `dpi`, `report-rate`, `scroll-mode`, `backlight`, `fn-lock`, `disa
     meson setup _build
     meson test -C _build
 
-`_build/src/daemon/oculus-devicesd --probe` (as root, or a user that can read the hidraw nodes) prints what is found
-and changes nothing. `_build/tests/oculus-devicesd-fake` serves pretend devices on the session bus.
+`_build/src/daemon/orbylis-devicesd --probe` (as root, or a user that can read the hidraw nodes) prints what is found
+and changes nothing. `_build/tests/orbylis-devicesd-fake` serves pretend devices on the session bus.
