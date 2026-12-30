@@ -16,7 +16,7 @@ BuildRequires:  dbus-daemon
 BuildRequires:  pkgconfig(gio-2.0)
 BuildRequires:  pkgconfig(gio-unix-2.0)
 BuildRequires:  pkgconfig(glib-2.0)
-BuildRequires:  pkgconfig(granite-7) >= 7.7.0
+BuildRequires:  pkgconfig(granite-9) >= 9.0.0
 BuildRequires:  pkgconfig(gtk4)
 BuildRequires:  pkgconfig(gudev-1.0)
 BuildRequires:  pkgconfig(polkit-gobject-1)
@@ -43,7 +43,7 @@ System Settings shows.
 %package devel
 Summary:        Development files for %{name}-libs
 Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
-Requires:       pkgconfig(granite-7)
+Requires:       pkgconfig(granite-9)
 Requires:       pkgconfig(gtk4)
 
 %description devel

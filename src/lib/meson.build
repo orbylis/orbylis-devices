@@ -5,7 +5,7 @@ config_vala = configure_file(input: 'Config.vala.in', output: 'Config.vala', con
 
 lib_deps = common_deps + [
     dependency('gtk4', version: '>=4.14'),
-    dependency('granite-7', version: '>=7.7.0'),
+    dependency('granite-9', version: '>=9.0.0'),
     meson.get_compiler('c').find_library('m', required: false),
     meson.get_compiler('vala').find_library('posix'),
 ]
@@ -31,7 +31,7 @@ import('pkgconfig').generate(
     name: 'orbylisdevices-1',
     filebase: 'orbylisdevices-1',
     description: 'Mouse and keyboard features for Settings and the panel',
-    requires: ['glib-2.0', 'gio-2.0', 'gtk4', 'granite-7']
+    requires: ['glib-2.0', 'gio-2.0', 'gtk4', 'granite-9']
 )
 
 devices_dep = declare_dependency(link_with: devices_lib, include_directories: include_directories('.'))

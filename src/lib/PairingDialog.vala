@@ -105,8 +105,8 @@ public class OrbylisDevices.PairingDialog : Granite.Dialog {
             content.append (header);
 
             var list = new Gtk.ListBox () { selection_mode = Gtk.SelectionMode.NONE };
-            list.add_css_class (Granite.STYLE_CLASS_FRAME);
-            list.add_css_class (Granite.STYLE_CLASS_RICH_LIST);
+            list.add_css_class ("frame");
+            list.add_css_class ("rich-list");
             list.set_placeholder (text (_("No devices are paired")));
             foreach (unowned var device in receiver.paired) {
                 list.append (paired_row (receiver, device));
@@ -222,8 +222,8 @@ public class OrbylisDevices.PairingDialog : Granite.Dialog {
                 } else {
                     content.append (text (_("Choose the device to add:")));
                     var list = new Gtk.ListBox () { selection_mode = Gtk.SelectionMode.NONE };
-                    list.add_css_class (Granite.STYLE_CLASS_FRAME);
-                    list.add_css_class (Granite.STYLE_CLASS_RICH_LIST);
+                    list.add_css_class ("frame");
+                    list.add_css_class ("rich-list");
                     foreach (unowned var device in receiver.found) {
                         var line = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 12);
                         line.append (new Gtk.Image.from_icon_name (icon_for (device.kind)));
@@ -255,7 +255,7 @@ public class OrbylisDevices.PairingDialog : Granite.Dialog {
                 } else if (receiver.method == "type") {
                     content.append (text (_("On the new keyboard, type this and then press Enter:")));
                     var passkey = new Gtk.Label (receiver.passkey) { halign = Gtk.Align.CENTER, selectable = false };
-                    passkey.add_css_class (Granite.STYLE_CLASS_H1_LABEL);
+                    passkey.add_css_class ("title-1");
                     content.append (passkey);
                 } else {
                     content.append (text (_("On the new mouse, click these buttons in order:")));
@@ -266,7 +266,7 @@ public class OrbylisDevices.PairingDialog : Granite.Dialog {
                     }
 
                     var sequence = text (string.joinv (", ", steps));
-                    sequence.add_css_class (Granite.STYLE_CLASS_H3_LABEL);
+                    sequence.add_css_class ("title-3");
                     content.append (sequence);
                 }
 

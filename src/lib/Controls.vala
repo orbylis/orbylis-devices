@@ -450,7 +450,7 @@ public class OrbylisDevices.SettingsBox : Gtk.Box {
         foreach (unowned var device in wanted) {
             if (headings) {
                 var heading = new Gtk.Label (device.name) { xalign = 0 };
-                heading.add_css_class (Granite.STYLE_CLASS_H3_LABEL);
+                heading.add_css_class ("title-3");
                 list.append (heading);
             }
 

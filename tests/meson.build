@@ -20,7 +20,7 @@ if get_option('library')
         configure_file(input: '../src/lib/Config.vala.in', output: 'Config.vala', configuration: test_config),
         dependencies: daemon_deps + [
             dependency('gtk4', version: '>=4.14'),
-            dependency('granite-7', version: '>=7.7.0'),
+            dependency('granite-9', version: '>=9.0.0'),
             meson.get_compiler('c').find_library('m', required: false),
         ],
         c_args: ['-DGETTEXT_PACKAGE="org.orbylis.devices"'],
